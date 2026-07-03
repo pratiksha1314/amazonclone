@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothing Collection Slides</title>
+    <style>
+        /* CSS Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f6fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Slide Container */
+        .slide-container {
+            position: relative;
+            width: 85%;
+            max-width: 800px;
+            height: 520px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Individual Slide */
+        .slide {
+            display: none;
+            padding: 40px;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Active Slide */
+        .active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            color: #2f3640;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+
+        p {
+            color: #718093;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        /* Clothes Image Styling */
+        .cloth-img {
+            width: 100%;
+            max-width: 260px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Navigation Buttons */
+        .btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #2f3640;
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .btn:hover {
+            background-color: #00a8ff;
+            box-shadow: 0 4px 10px rgba(0, 168, 255, 0.3);
+        }
+
+        .prev { left: -25px; }
+        .next { right: -25px; }
+
+        /* Slide Number Indicator */
+        .slide-number {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 14px;
+            color: #a4b0be;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Slide 1: Casual Wear -->
+        <div class="slide active">
+            <h1>Casual Wear</h1>
+            <p>Comfortable and stylish outfits for your everyday look.</p>
+            <img src="https://unsplash.com" alt="Casual Wear" class="cloth-img">
+            <div class="slide-number">1 / 4</div>
+        </div>
+
+        <!-- Slide 2: Formal Wear -->
+        <div class="slide">
+            <h1>Formal Wear</h1>
+            <p>Sharp and professional outfits for business and meetings.</p>
+            <img src="https://unsplash.com" alt="Formal Wear" class="cloth-img">
+            <div class="slide-number">2 / 4</div>
+        </div>
+
+        <!-- Slide 3: Ethnic Wear -->
+        <div class="slide">
+            <h1>Ethnic Wear</h1>
+            <p>Traditional outfits perfect for festivals and special occasions.</p>
+            <img src="https://unsplash.com" alt="Ethnic Wear" class="cloth-img">
+            <div class="slide-number">3 / 4</div>
+        </div>
+
+        <!-- Slide 4: Winter Wear -->
+        <div class="slide">
+            <h1>Winter Wear</h1>
+            <p>Stay warm and trendy with our premium jackets and sweaters.</p>
+            <img src="https://unsplash.com" alt="Winter Wear" class="cloth-img">
+            <div class="slide-number">4 / 4</div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <button class="btn prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="btn next" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+
+    <script>
+        // JavaScript Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            } else if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+    </script>
+
+</body>
+</html>
